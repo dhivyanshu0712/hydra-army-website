@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYDRA ARMY | Free Fire Team Registration</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
+    body{background:#000;color:#fff}
+    header{background:linear-gradient(135deg,red,#7a0000);text-align:center;padding:40px}
+    header h1{font-size:3.5rem;letter-spacing:5px}
+    nav{display:flex;justify-content:center;background:#111;border-bottom:2px solid red}
+    nav a{color:#fff;padding:15px 25px;text-decoration:none;font-weight:bold}
+    nav a:hover{background:red;color:#000}
+    section{padding:60px 20px;max-width:1100px;margin:auto}
+    h2{text-align:center;color:red;margin-bottom:30px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+    .card{background:#111;border:1px solid red;padding:25px;border-radius:12px}
+    .form-box{background:#0b0b0b;border:2px solid red;padding:30px;border-radius:15px;max-width:700px;margin:auto}
+    input,select,textarea,button{width:100%;padding:14px;margin:10px 0;border-radius:8px;border:none;background:#1a1a1a;color:#fff}
+    button{background:red;color:#000;font-weight:bold;cursor:pointer}
+    button:hover{opacity:0.85}
+    footer{text-align:center;background:#080808;border-top:2px solid red;padding:20px}
+    table{width:100%;border-collapse:collapse;margin-top:20px}
+    th,td{border:1px solid red;padding:10px;text-align:center}
+    th{background:red;color:black}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>HYDRA ARMY</h1>
+  <p>Official Free Fire Recruitment Platform</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#register">Register</a>
+  <a href="#admin">Admin</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+  <h2>Why Join HYDRA ARMY?</h2>
+  <div class="cards">
+    <div class="card">Professional Rank Push & Scrims</div>
+    <div class="card">Tournament & Esports Exposure</div>
+    <div class="card">Supportive Competitive Team</div>
+  </div>
+</section>
+
+<section id="register">
+  <h2>Team Registration</h2>
+  <div class="form-box">
+    <form onsubmit="saveData(event)">
+      <input id="name" placeholder="Player Name" required />
+      <input id="uid" placeholder="Free Fire UID" required />
+      <select id="role" required>
+        <option value="">Select Role</option>
+        <option>Rusher</option>
+        <option>Sniper</option>
+        <option>Support</option>
+        <option>IGL</option>
+      </select>
+      <textarea id="reason" placeholder="Why should we select you?"></textarea>
+      <button type="submit">SUBMIT</button>
+    </form>
+  </div>
+</section>
+
+<section id="admin">
+  <h2>Admin Panel (Local)</h2>
+  <div class="form-box">
+    <button onclick="loadData()">Load Registrations</button>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>UID</th><th>Role</th></tr>
+      </thead>
+      <tbody id="data"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact & Recruitment</h2>
+  <div class="cards">
+    <div class="card">📞 Call / WhatsApp: <a href="tel:7738599001" style="color:red">7738599001</a></div>
+    <div class="card">📧 Email: <a href="mailto:dhivyanshukeni@gmail.com" style="color:red">dhivyanshukeni@gmail.com</a></div>
+    <div class="card">📍 India | Online Recruitment</div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 HYDRA ARMY | Free Fire Esports</p>
+  <p>Contact: 7738599001 | dhivyanshukeni@gmail.com</p>
+</footer>
+
+<script>
+  function saveData(e){
+    e.preventDefault();
+    const data=JSON.parse(localStorage.getItem('hydra')||'[]');
+    data.push({name:name.value,uid:uid.value,role:role.value});
+    localStorage.setItem('hydra',JSON.stringify(data));
+    alert('Registration Successful');
+    e.target.reset();
+  }
+  function loadData(){
+    const data=JSON.parse(localStorage.getItem('hydra')||'[]');
+    const tbody=document.getElementById('data');
+    tbody.innerHTML='';
+    data.forEach(d=>{tbody.innerHTML+=`<tr><td>${d.name}</td><td>${d.uid}</td><td>${d.role}</td></tr>`});
+  }
+</script>
+
+</body>
+</html>
